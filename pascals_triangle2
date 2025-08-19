@@ -1,0 +1,21 @@
+var getRow = function(rowIndex) {
+    let result = [];
+    for (let i = 0; i <= rowIndex; i++) {
+        let internalArray = [];
+
+        for (let j = 0; j <= i; j++) {
+            if (i === 0) {
+                internalArray.push(1);
+                break;
+            }
+            const leftValue = result[i - 1][j - 1] === undefined ? 0 : result[i - 1][j - 1];
+            const rightValue = result[i - 1][j] === undefined ? 0 : result[i - 1][j];
+            internalArray.push(leftValue === 0 && rightValue === 0 ? 1 : leftValue + rightValue);
+        }
+        result.push(internalArray);
+    }
+
+    return result[rowIndex];
+};
+
+console.log(getRow(5));

@@ -1,0 +1,22 @@
+/**
+ * @param {string} s
+ * @return {string}
+ */
+var reverseWords = function(s) {
+    let arrayWords = s.split(' ');
+    s = '';
+
+    for (let i = 0; i < arrayWords.length; i++) {
+        let reverseWord = '';
+        for (let j = arrayWords[i].length - 1; j >= 0; j--) {
+            reverseWord = reverseWord + arrayWords[i][j];
+        }
+
+        if (i < arrayWords.length - 1) s = s + reverseWord + ' ';
+        else s = s + reverseWord;
+    }
+
+    return s;
+};
+
+console.log(reverseWords("Let's take LeetCode contest"));

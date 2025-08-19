@@ -1,0 +1,41 @@
+class TreeNode {
+    val: number;
+    left: TreeNode | null;
+    right: TreeNode | null;
+
+    constructor(val: number, left: TreeNode | null = null, right: TreeNode | null = null) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+function rightView(root: TreeNode): number[] {
+    if (!root) return [];
+
+    const queue: TreeNode[] = [root];
+    const result: number[] = [];
+
+    while (queue.length > 0) {
+        let levelSize = queue.length;
+
+        for (let i = 0; i < levelSize; i++) {
+            const node = queue.shift()!;
+            if (i === levelSize - 1) {
+                result.push(node.val); // rigthmost node
+            }
+            if (node.left) queue.push(node.left);
+            if (node.right) queue.push(node.right);
+        }
+    }
+
+    return result;
+}
+
+const root = new TreeNode(1);
+root.left = new TreeNode(2);
+root.right = new TreeNode(3);
+root.left.right = new TreeNode(5);
+root.right.right = new TreeNode(4);
+
+console.log(rightView(root)); // Output: [1, 3, 4]

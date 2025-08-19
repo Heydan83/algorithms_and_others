@@ -1,0 +1,3 @@
+Servidores de nombres
+ns49.domaincontrol.com
+ns50.domaincontrol.com
